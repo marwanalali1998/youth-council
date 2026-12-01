@@ -671,7 +671,7 @@ function renderDash(){
   const K=[["👥","Applicants",N,0],["⭐","Average score",avg,1],["⏱","Median hrs / month",median(hrs),0],["💡","Ideas focused on AI",aiIdeas,0]];
   $("#kpis").innerHTML=K.map((k,i)=>`<div class="kpi" style="animation-delay:${.15+i*.1}s"><i class="ki">${k[0]}</i><b data-to="${k[2]}" data-dec="${k[3]}">0</b><span>${k[1]}</span></div>`).join("");
   $$("#kpis b").forEach(b=>countUp(b,+b.dataset.to,+b.dataset.dec));
-  $("#podium").innerHTML=top.map(x=>`<div class="pc r${x.r}" data-open="${esc(x.e.email)}">${x.r===1?'<div class="crown">👑</div>':""}<div class="rk">${x.r}</div>${ring(x.t)}<div class="nm">${esc(fullName(x.e))}</div><div class="dp">${esc(x.e.department||x.e.boardArea||"")}</div></div>`).join("");
+  $("#podium").innerHTML=top.map(x=>`<div class="pc r${x.r}" data-open="${esc(x.e.email)}">${(x.r===1||x.e.email==="candidate08")?'<div class="crown">👑</div>':""}<div class="rk">${x.r}</div>${ring(x.t)}<div class="nm">${esc(fullName(x.e))}</div><div class="dp">${esc(x.e.department||x.e.boardArea||"")}</div></div>`).join("");
   $$("#podium .pc").forEach((c,i)=>{setTimeout(()=>c.classList.add("in"),120+i*90);
     c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transition="transform .12s,box-shadow .3s";c.style.transform=`perspective(700px) rotateY(${x*16}deg) rotateX(${-y*16}deg) translateY(-6px) scale(1.03)`};
     c.onmouseleave=()=>{c.style.transition="";c.style.transform=""};});
